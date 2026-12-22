@@ -30,6 +30,12 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    # Called by make targets and scripts; CI used to install these with pipx.
+    "isort",
+    "black",
+    "bandit",
+    "coderoller",
+
     "troml-dev-status>=0.6.0",
     "dont-be-lazy>=0.1.2",
 
