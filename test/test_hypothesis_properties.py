@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import keyword
 import shutil
 import textwrap
 from pathlib import Path
@@ -16,7 +17,9 @@ from jiggle_version.update import update_python_file, update_setup_cfg
 
 IDENTIFIER = st.from_regex(r"[A-Za-z_][A-Za-z0-9_]{0,10}", fullmatch=True)
 NON_VERSION_IDENTIFIER = IDENTIFIER.filter(
-    lambda name: name != "__version__" and not name.endswith("version")
+    lambda name: name != "__version__"
+    and not name.endswith("version")
+    and not keyword.iskeyword(name)
 )
 SEMVER_PART = st.integers(min_value=0, max_value=1_000_000)
 INCREMENT = st.sampled_from(["major", "minor", "patch"])
